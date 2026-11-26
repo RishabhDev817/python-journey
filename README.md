@@ -1,6 +1,9 @@
 # Python Journey 🐍
 
-> A comprehensive, continuously evolving repository documenting my progression in Python — from foundational syntax and core logic to Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), and Machine Learning practicals.
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![Focus](https://img.shields.io/badge/Focus-DSA%20%7C%20Patterns%20%7C%20OOP%20%7C%20ML-brightgreen)
+
+> A comprehensive, continuously evolving repository documenting my progression in Python — from foundational syntax, loops, and star patterns to Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), modular packages, and Machine Learning practicals.
 
 ---
 
@@ -12,8 +15,9 @@
 5. [Data Collections (Lists, Tuples, Sets & Dictionaries)](#-data-collections-lists-tuples-sets--dictionaries)
 6. [Conditionals, Strings & Utilities](#-conditionals-strings--utilities)
 7. [Functions, Modules & OOP](#-functions-modules--oop)
-8. [How to Run](#-how-to-run)
-9. [Future Roadmap](#-future-roadmap)
+8. [Complex Programs, Pitfalls & Lessons Learned](#-complex-programs-pitfalls--lessons-learned)
+9. [How to Run](#-how-to-run)
+10. [Future Roadmap](#-future-roadmap)
 
 ---
 
@@ -81,7 +85,7 @@ Scripts focusing on fundamental control structures (`while`, `for`, `range`), ar
 | [`factorial.py`](file:///Users/rishabh/Python/factorial.py) | Math / Loops | Computes the factorial ($n!$) of a user-supplied integer using a `for` loop accumulator. |
 | [`sum_n.py`](file:///Users/rishabh/Python/sum_n.py) | Accumulator Pattern | Calculates the sum of the first $n$ natural numbers using a `while` loop. |
 | [`table.py`](file:///Users/rishabh/Python/table.py) | Multiplication Table | Generates a 1-to-10 multiplication table for any input integer using a `while` loop. |
-| [`range_table.py`](file:///Users/rishabh/Python/range_table.py) | Formatted Table | Generates an formatted multiplication table (`N x i = Result`) using a `for` loop and f-strings. |
+| [`range_table.py`](file:///Users/rishabh/Python/range_table.py) | Formatted Table | Generates a formatted multiplication table (`N x i = Result`) using a `for` loop and f-strings. |
 | [`fibonacci.py`](file:///Users/rishabh/Python/fibonacci.py) | Fibonacci Series | Generates the Fibonacci sequence up to $n$ terms using a `for` loop with tuple swapping. |
 | [`pattern_right_triangle.py`](file:///Users/rishabh/Python/pattern_right_triangle.py) | Star Pattern | Prints a left-aligned right-angled star triangle for $n$ rows using nested loops. |
 | [`pattern_inverted_triangle.py`](file:///Users/rishabh/Python/pattern_inverted_triangle.py) | Star Pattern | Prints an inverted right-angled star triangle with decreasing stars per row. |
@@ -157,6 +161,22 @@ Entry-level exercises on basic arithmetic, conditional branches (`if`/`elif`/`el
 | [`abstract_class.py`](file:///Users/rishabh/Python/abstract_class.py) | Abstract Base Classes | Demonstrates Object-Oriented Programming (OOP) abstraction using Python's `abc` module (`ABC`, `@abstractmethod`). |
 | [`Calculator.py`](file:///Users/rishabh/Python/Calculator.py) | Custom Module | Implements reusable arithmetic utility functions designed for modular import across scripts. |
 | [`add.py`](file:///Users/rishabh/Python/add.py) | Module Imports | Demonstrates importing specific functions from a local module (`from Calculator import add`) and invoking them. |
+
+---
+
+## 🧩 Complex Programs, Pitfalls & Lessons Learned
+
+A log of programs that were more challenging to build, where bugs/errors occurred during implementation, and the key takeaways from solving them.
+
+| Program | Challenge / Error Encountered | Resolution & Key Takeaway |
+| :--- | :--- | :--- |
+| [`DSA/binary_search.py`](file:///Users/rishabh/Python/DSA/binary_search.py) | **Reversed Binary Search Logic:** Standard ascending binary search intuition caused wrong pointer updates and search failures on a descending list (`[67, 18, 13, ...]`). | Flipped the comparison branch (`if arr[mid] < targetVal: left = mid - 1`) and verified loop bounds (`while right <= left`) to avoid infinite loops. |
+| [`DSA/Insertion_Sort1.py`](file:///Users/rishabh/Python/DSA/Insertion_Sort1.py) | **Off-by-One & Object Shifting:** Integrating `@dataclass` (`Player`) with live descending insertion easily triggers `IndexError` or overwrites elements if the shift index starts at `len - 1`. | Initialized `j = len(leaderboard) - 2` after appending `new_player`, shifting smaller scores right (`leaderboard[j + 1] = leaderboard[j]`) before placing `new_player` at `j + 1`. |
+| [`DSA/Quick_Sort.py`](file:///Users/rishabh/Python/DSA/Quick_Sort.py) | **Recursion & Duplicate Handling:** Missing base cases lead to `RecursionError`, and naive 2-way partitioning can loop or mishandle duplicate pivot values. | Guarded recursion with `if len(arr) <= 1: return arr` and used 3-way partitioning (`left`, `middle`, `right`) around `pivot = arr[len(arr) // 2]`. |
+| [`pattern_hollow_diamond.py`](file:///Users/rishabh/Python/pattern_hollow_diamond.py)<br>[`pattern_butterfly.py`](file:///Users/rishabh/Python/pattern_butterfly.py)<br>[`pattern_hourglass.py`](file:///Users/rishabh/Python/pattern_hourglass.py) | **Spacing Alignment & Duplicate Center Rows:** Multi-loop patterns often broke symmetry due to off-by-one inner spaces, printing two stars at the tip (`i = 1`), or repeating the middle row. | Used explicit formulas (`2 * i - 3` for hollow gaps, `2 * (n - i)` for butterfly gaps), guarded the second star with `if i > 1`, and started the lower half at `n - 1` (or `2` for hourglass). |
+| [`unique_words.py`](file:///Users/rishabh/Python/unique_words.py) | **Empty Strings After Stripping Punctuation:** Splitting text and stripping punctuation like `"!"` or `"..."` left empty strings `""` in the word count. | Normalized case with `.lower()`, stripped punctuation per token, and filtered out empty tokens (`if word.strip(...)`) before converting to a `set`. |
+| [`ai_project/main.py`](file:///Users/rishabh/Python/ai_project/main.py)<br>[`myProject/main.py`](file:///Users/rishabh/Python/myProject/main.py) | **Import Path Errors (`ModuleNotFoundError`):** Importing local packages (`from app.analyzer import count_words`) fails if Python is invoked from the wrong working directory or without proper package structure. | Run scripts with the project folder on `sys.path` (e.g., `python3 ai_project/main.py` from root or inside the project directory) and keep package marker files intact. |
+| [`machineLearning.py`](file:///Users/rishabh/Python/machineLearning.py)<br>[`UNSUPERVISED_LEARNING.py`](file:///Users/rishabh/Python/UNSUPERVISED_LEARNING.py) | **Data Shape & Dependency Errors:** `scikit-learn` raises `ValueError` on 1D feature arrays, and scripts fail without external scientific libraries installed. | Passed 2D DataFrames (`df[['Area']]`) to models, evaluated with MSE / $R^2$ / Elbow Method (WCSS), and documented required dependencies (`scikit-learn`, `pandas`, `matplotlib`, `numpy`). |
 
 ---
 
