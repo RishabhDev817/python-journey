@@ -87,6 +87,8 @@ Scripts focusing on fundamental control structures (`while`, `for`, `range`), ar
 | [`table.py`](file:///Users/rishabh/Python/table.py) | Multiplication Table | Generates a 1-to-10 multiplication table for any input integer using a `while` loop. |
 | [`range_table.py`](file:///Users/rishabh/Python/range_table.py) | Formatted Table | Generates a formatted multiplication table (`N x i = Result`) using a `for` loop and f-strings. |
 | [`fibonacci.py`](file:///Users/rishabh/Python/fibonacci.py) | Fibonacci Series | Generates the Fibonacci sequence up to $n$ terms using a `for` loop with tuple swapping. |
+| [`prime_check.py`](file:///Users/rishabh/Python/prime_check.py) | `for-else` Loop | Checks whether an input integer is prime by testing divisors up to $\sqrt{n}$ with `break` and `for-else`. |
+| [`reverse_number.py`](file:///Users/rishabh/Python/reverse_number.py) | `while` Loop / Digits | Reverses the digits of an integer (including negatives) using `% 10` and `// 10` inside a `while` loop. |
 | [`pattern_right_triangle.py`](file:///Users/rishabh/Python/pattern_right_triangle.py) | Star Pattern | Prints a left-aligned right-angled star triangle for $n$ rows using nested loops. |
 | [`pattern_inverted_triangle.py`](file:///Users/rishabh/Python/pattern_inverted_triangle.py) | Star Pattern | Prints an inverted right-angled star triangle with decreasing stars per row. |
 | [`pattern_pyramid.py`](file:///Users/rishabh/Python/pattern_pyramid.py) | Star Pattern | Prints a centered full pyramid star pattern using space offsetting and $(2i - 1)$ stars per row. |
@@ -189,6 +191,8 @@ Ensure you have Python 3 installed. You can run any script directly from the roo
 python3 hello.py
 python3 factorial.py
 python3 fibonacci.py
+python3 prime_check.py
+python3 reverse_number.py
 
 # Run pattern programs
 python3 pattern_right_triangle.py
