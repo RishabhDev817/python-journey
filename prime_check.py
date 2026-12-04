@@ -14,3 +14,4 @@ else:
     else:
         # Runs only if the loop completed without hitting 'break'
         print(f"{num} is a prime number.")
+

@@ -5,6 +5,14 @@
 
 > A comprehensive, continuously evolving repository documenting my progression in Python — from foundational syntax, loops, and star patterns to Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), modular packages, and Machine Learning practicals.
 
+### 📊 Quick Overview
+- **DSA Implementations (`DSA/`)**: 7 searching & sorting algorithms with beginner-friendly step-by-step comments
+- **Pattern Programs**: 14 star & number pattern scripts (`pattern_*.py`)
+- **Core Logic, Loops & Math**: 11 foundational loop, math, and digit-manipulation scripts
+- **Data Collections**: 19 exercises covering lists, tuples, sets, and dictionaries
+- **Conditionals, Strings, OOP & Modules**: 16 foundational, string, and OOP scripts + 2 modular package projects (`myProject/`, `ai_project/`)
+- **Machine Learning Practicals**: 2 end-to-end supervised & unsupervised learning workflows
+
 ---
 
 ## 📑 Table of Contents
@@ -23,7 +31,7 @@
 
 ## ⚡ Data Structures & Algorithms (`DSA/`)
 
-This directory contains implementations of classic searching and sorting algorithms, including real-world applications of algorithmic techniques.
+This directory contains implementations of classic searching and sorting algorithms with step-by-step beginner-friendly comments, including real-world applications of algorithmic techniques.
 
 | File | Algorithm / Concept | Description |
 | :--- | :--- | :--- |
